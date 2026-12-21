@@ -1,0 +1,23 @@
+{
+  "version": "2026",
+  "learner_name": "",
+  "learner_background": "",
+  "started_at": "",
+  "last_session_at": "",
+  "elapsed_minutes": 0,
+  "current_module": "M0",
+  "last_article": null,
+  "mode": "standard",
+  "certificate_issued": false,
+  "certificate_id": "",
+  "modules": {
+    "M0": { "title": "入门与学习目标", "status": "pending", "started_at": null, "completed_at": null, "skipped_check": false },
+    "M1": { "title": "第一章 总则", "status": "pending", "started_at": null, "completed_at": null, "skipped_check": false },
+    "M2": { "title": "第二章 伦理审查委员会", "status": "pending", "started_at": null, "completed_at": null, "skipped_check": false },
+    "M3": { "title": "第三章 主要研究者与机构", "status": "pending", "started_at": null, "completed_at": null, "skipped_check": false },
+    "M4": { "title": "第四章 申办者", "status": "pending", "started_at": null, "completed_at": null, "skipped_check": false },
+    "M5": { "title": "第五章 数据治理", "status": "pending", "started_at": null, "completed_at": null, "skipped_check": false },
+    "M6": { "title": "第六章 附则与结业", "status": "pending", "started_at": null, "completed_at": null, "skipped_check": false }
+  },
+  "notes": "status 取值: pending | in_progress | completed"
+}

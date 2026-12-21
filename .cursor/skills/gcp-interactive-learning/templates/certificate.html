@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GCP 2026 结业证书 — {{learner_name}}</title>
+  <style>
+    :root {
+      --primary: #1a4d8f;
+      --gold: #c9a227;
+      --bg: #f7f9fc;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 2rem;
+      line-height: 1.6;
+    }
+    .certificate {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      border: 3px solid var(--primary);
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(26, 77, 143, 0.12);
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
+      color: #fff;
+      text-align: center;
+      padding: 2.5rem 2rem;
+      position: relative;
+    }
+    .header::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--gold);
+    }
+    .header h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: 0.05em; }
+    .header h2 { font-size: 1rem; font-weight: 400; opacity: 0.9; margin-top: 0.5rem; }
+    .header .subtitle { font-size: 0.95rem; margin-top: 1rem; opacity: 0.85; }
+    .badge {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.35rem 1rem;
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+    .body { padding: 2rem; }
+    .learner-name {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 1.5rem 0;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--gold);
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 2rem;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+    }
+    .meta dt { color: var(--muted); font-weight: 500; }
+    .meta dd { font-weight: 600; }
+    .statement {
+      background: #f0f5fb;
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+    }
+    .statement ol { margin-left: 1.25rem; margin-top: 0.5rem; }
+    .statement li { margin: 0.25rem 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.85rem;
+    }
+    th, td {
+      border: 1px solid #e5e7eb;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #f3f4f6; color: var(--primary); }
+    .disclaimer {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px dashed #d1d5db;
+    }
+    .footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #fafbfc;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .cert-id { font-family: monospace; letter-spacing: 0.05em; }
+    @media print {
+      body { padding: 0; background: #fff; }
+      .certificate { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="certificate">
+    <div class="header">
+      <h1>🎓 GCP 学习结业证书</h1>
+      <h2>Certificate of Completion</h2>
+      <p class="subtitle">药物临床试验质量管理规范（2026年修订）交互式学习</p>
+      <span class="badge cert-id">{{certificate_id}}</span>
+    </div>
+    <div class="body">
+      <p style="text-align:center;color:var(--muted);font-size:0.9rem;">兹证明以下学习者已完成全部课程模块与结业测验</p>
+      <div class="learner-name">{{learner_name}}</div>
+      <dl class="meta">
+        <dt>学习者背景</dt><dd>{{learner_background}}</dd>
+        <dt>完成日期</dt><dd>{{completion_date}}</dd>
+        <dt>GCP 版本</dt><dd>2026年修订版（2026-09-01 施行）</dd>
+        <dt>学习模式</dt><dd>{{mode}}</dd>
+        <dt>累计学时</dt><dd>约 {{elapsed_minutes}} 分钟</dd>
+      </dl>
+      <h3 style="font-size:0.95rem;color:var(--primary);margin-bottom:0.5rem;">已完成模块</h3>
+      <table>
+        <thead><tr><th>模块</th><th>名称</th><th>完成日期</th></tr></thead>
+        <tbody>
+          {{module_rows}}
+        </tbody>
+      </table>
+      <div class="statement">
+        <strong>学习成果声明</strong>
+        <ol>
+          <li><strong>总则</strong>：适用范围、伦理优先、质量源于设计</li>
+          <li><strong>伦理审查</strong>：委员会职责、特殊人群、跟踪审查</li>
+          <li><strong>研究者与机构</strong>：PI 责任、知情同意、源数据</li>
+          <li><strong>申办者</strong>：风险管理、监查稽查、安全性报告</li>
+          <li><strong>数据治理</strong>：元数据、系统验证、盲态管理</li>
+          <li><strong>附则</strong>：关键术语与施行日期</li>
+        </ol>
+        <p style="margin-top:0.75rem;">学习者已逐条研读 2026 版 GCP 全文（第 1–54 条），并通过各模块掌握检查及结业综合测验。</p>
+      </div>
+      {{skip_note}}
+      <p class="disclaimer">
+        本证书由 Cursor Agent Skill <code>gcp-interactive-learning</code> 自动生成，用于个人学习记录与内部培训证明。
+        不构成官方执业资格认证，不替代监管部门考核或备案。规范生效日期：2026年9月1日。
+      </p>
+    </div>
+    <div class="footer">
+      <div>GCP 交互式学习系统</div>
+      <div>颁发日期：{{completion_date}}</div>
+    </div>
+  </div>
+</body>
+</html>

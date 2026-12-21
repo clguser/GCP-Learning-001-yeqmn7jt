@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# 学习者本地进度与证书（每人不同，不提交）
+.gcp-learning/
+
+# 编辑器
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 临时文件
+*.tmp
+*~
